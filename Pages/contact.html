@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - BlueWave Digital Agency</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+</head>
+    <body>
+        <header>
+            <img src="../Assets/BlueWaveInt_MobileLogo.png" alt="Logo" width="200" height="150">
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="enquiry.html">Enquiries</a>
+            </nav>
+            <!--Add a hamburger navigation  for small devices-->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </header>
+        <main>
+            <h1>Get In Touch:</h1>
+            <table>
+                <tr>
+                    <td width="100">Telephone Number:</td>
+                    <td width="200">(011)-542-0000</td>
+                </tr>
+                <tr>
+                    <td width="100">Physical Address:</td>
+                    <td width="100">54 Church(kerk) Street,<br/>Polokwane,<br/>0700</td>
+                </tr>
+                <tr>
+                    <td width="100">Email Address:</td>
+                    <td width="100"><a href="mailto:info@bluewave.co.za">Email us...</a></td>
+                </tr>
+            </table>
+            <section class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3647.398173365893!2d29.447712774228012!3d-23.91095057452647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ec6d827a4139675%3A0x2b8478f2478284c5!2s54%20Kerk%20St%2C%20Polokwane%20Central%2C%20Polokwane%2C%200700!5e0!3m2!1sen!2sza!4v1755601037737!5m2!1sen!2sza" 
+                    width="600" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </section>
+            <section>
+                <br/><br/>
+                <h1>Get In Touch With Us:</h1>
+                <form action="mailto: ezilemajikijela94@gmail.com" enctype="text/plain" method="post" class="contact-form" onsubmit="return validateForm()">
+                    <table>
+                        <tr>
+                            <td width="150">Name:</td>
+                            <td><input type="text" name="name" id="name" placeholder="Enter your name"></td>
+                        </tr>
+                        <tr>
+                            <td width="150">Surname:</td>
+                            <td><input type="text" name="surname" id="surname" placeholder="Enter your surname"></td>
+                        </tr>
+                        <tr>
+                            <td width="150">Email:</td>
+                            <td><input type="email" name="email" id="email" placeholder="Enter your email"></td>
+                        </tr>
+                        <tr>
+                            <td width="150"><label for="message">Message:</label></td>
+                            <td>
+                                <textarea cols="25" rows="5" name="message" id="message"></textarea>
+                            </td>
+
+                        
+                        </tr>
+                        <tr>
+                            <td width="150"></td>
+                            <td>
+                                <p class="error" id="errorMessage"></p>
+                            </td>
+                        </tr>
+                        
+                        <tr>
+                            <td width="150"></td>
+                            <td><input type="submit" value="Send Email"></td>
+                        </tr>
+                    </table>
+                </form>
+            </section>
+            <br/><br/>
+        </main>
+        <footer>
+            <p>This website (www.bluewave.com) is copyright protected by the laws of South Africa and the rest of the African Countries represented on this website and by International Treaties. 
+                No part of this website (www.bluewave.com) may be saved or stored, reproduced, 
+                used or transmitted in any form or by any electronic or mechanical means, 
+                including, but not limited to storage thereof by e-mail or any other means, 
+                and the use thereof on any other website and/or any other media form, 
+                without the written and express permission of bluewave.
+
+            </p>
+            <div class="socials">
+                <a href="https://facebook.com/bluewave" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/bluewave" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="timestamp" id="time"></div>
+            <p id="myParagraph">&copy; 2025 BlueWave Digital Agency.</p>
+        </footer>
+        <script>
+            //Activate Hamburger Navigation
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+
+            hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active'); // animate hamburger
+            });
+
+            //Form Input validation
+            function validateForm(){
+            const name = document.getElementById('name').value.trim();
+            const surname = document.getElementById('surname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const errorMessage = document.getElementById('errorMessage');
+            
+            errorMessage.textContent = '';
+            //validate input fields
+            if(name === '' || email === '' || surname === '' || message === ''){
+                errorMessage.textContent = 'All input fields are required!!!';
+                //alert("All input fields are required!!!");
+                return false;
+            }
+
+            //validate email
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+            if(!email.match(emailPattern)){
+                errorMessage.textContent = 'Incorrect email format!!!';
+                //alert("Incorrect email format!!!");
+                return false;
+            }
+
+            alert("Your form was submitted successfully!!!");
+            return true;
+        }
+        
+
+            //Inserting TimeStamp (Dynamic content)
+            function displayTime() {
+                const now = new Date();
+                let hours = now.getHours();
+                let minutes = now.getMinutes();
+                let seconds = now.getSeconds();
+
+                // Add leading zeroes for single-digit minutes and seconds
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                const currentTime = hours + ":" + minutes + ":" + seconds;
+                document.getElementById("time").textContent = currentTime;
+            }
+
+            // Call the displayTime function every second to update the time
+            setInterval(displayTime, 1000);
+
+            // Display the time immediately when the page loads
+            displayTime();
+        </script>
+    </body>
+</html>

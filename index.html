@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueWave Digital Agency - Home</title>
+    <link rel="icon" type="image/x-icon" href="./Assets/favicon.ico">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+    <body>
+        <header>
+            <img src="./Assets/BlueWaveInt_MobileLogo.png" alt="Logo" width="200" height="150">
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="./Pages/about.html">About Us</a>
+                <a href="./Pages/contact.html">Contact Us</a>
+                <a href="./Pages/enquiry.html">Enquiries</a>
+            </nav>
+            <!--Add a hamburger navigation  for small devices-->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </header>
+        <main>
+            <div id="datestamp"></div>
+            <h1>BLUE WAVE DIGITAL AGENCY</h1>
+            <div class="responsive-text">
+                <p>
+                    Our services encompass a wide range of strategies and tactics to help 
+                    businesses build their online presence and achieve their marketing goals. 
+                    These services typically include website design and development, 
+                    search engine optimization (SEO), 
+                    content marketing, social media marketing, 
+                    pay-per-click (PPC) advertising, and email marketing. 
+                    They also often involve analytics and reporting, 
+                    conversion rate optimization (CRO), and integrated digital marketing solutions. 
+                </p>
+            </div>
+            <!--Image section-->
+            <section>
+                <img src="./Assets/images.jpeg" alt="main" width="100%" height="100%">
+            </section>
+
+            <section class="vid">
+                <video src="https://youtu.be/iuVvfAyrCGs" controls></video>
+            </section>
+        </main>
+        <footer>
+            <p>This website (www.bluewave.com) is copyright protected by the laws of South Africa and the rest of the African Countries represented on this website and by International Treaties. 
+                No part of this website (www.bluewave.com) may be saved or stored, reproduced, 
+                used or transmitted in any form or by any electronic or mechanical means, 
+                including, but not limited to storage thereof by e-mail or any other means, 
+                and the use thereof on any other website and/or any other media form, 
+                without the written and express permission of bluewave.
+
+            </p>
+            <div class="socials">
+                <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p id="myParagraph">&copy; 2025 BlueWave Digital Agency.</p>
+        </footer>
+
+        <script>
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+
+            hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active'); // animate hamburger
+            });
+
+            //DATE STAMP ADDED
+                function displayDate() {
+                const today = new Date();
+
+                const dateStr = today.toDateString(); // e.g., 'Fri Oct 11 2024'
+
+                document.getElementById("datestamp").innerHTML = `Today's Date: ${dateStr}`;
+            }
+
+                displayDate();
+        </script>
+    </body>
+</html>
